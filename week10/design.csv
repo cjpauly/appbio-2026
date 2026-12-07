@@ -1,0 +1,7 @@
+sample,run,assay,group,strain,medium,replicate,atc,layout
+SAMN16180053,SRR12651271,input,background,BM110,THY,Rep1,ATc000,Single
+SAMN16180051,SRR12651272,input,background,BM110,THY,Rep2,ATc000,Single
+SAMN16180050,SRR12651273,ip,control,BM110,THY,Rep1,ATc000,Single
+SAMN16180090,SRR12651274,ip,control,BM110,THY,Rep2,ATc000,Single
+SAMN16180088,SRR12651275,ip,condition,BM110,THY,Rep1,ATc050,Single
+SAMN16180087,SRR12651276,ip,condition,BM110,THY,Rep2,ATc050,Single

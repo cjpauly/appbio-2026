@@ -1,0 +1,6 @@
+bases=2343280
+mean_depth=9.874380
+min_depth=0
+max_depth=118
+zero_coverage_bases=708
+zero_coverage_percent=0.030214

@@ -1,0 +1,141 @@
+# Week 09: Ten-sample variant-calling workflow
+
+This workflow reuses the alignment and variant-calling pipelines in
+[week05](../week05/README.md) and [week07](../week07/README.md). It takes a
+ten-run design file, downsamples each run to approximately 10x nominal input
+coverage, calls variants against the shared reference, and merges the sample
+VCFs into one cohort VCF.
+
+## BioProject and sample selection
+
+[BioProject PRJEB10280](https://www.ebi.ac.uk/ena/browser/view/PRJEB10280) is
+the whole-genome sequencing project titled *Strain variation in the human
+periodontopathogen Porphyromonas gingivalis*. Its stated aim was to assess
+genetic variation among geographically sourced *P. gingivalis* strains and
+whether variation in virulence-related proteins has a phylogenetic basis. ENA
+lists 16 paired-end sequencing runs for the project.
+
+The design uses ten runs, `ERR985462` through `ERR985471`, all listed as
+*P. gingivalis* TaxID 837. The other six runs include an additional TaxID 837
+isolate, W50 isolates, and a 381 isolate. The design is limited to ten and
+uses the TaxID 837 subset to stay taxonomically consistent with the week05
+3A1 reference assembly. These ten runs are separate isolates, not ten
+technical replicates of strain 3A1.
+
+The reference is `../week05/genome.fasta` (NCBI assembly
+`GCF_900157325.1_3A1`, 2,343,280 bp). The runs are paired-end with 100-base
+reads. Week05 estimates about 117,164 paired spots per sample for 10x nominal
+input coverage, rather than downloading the millions of spots available in
+each complete run. Actual aligned depth can be lower and less uniform; week07
+checks the nominal read-base coverage before calling variants.
+
+`design.csv` has one row per BioSample and these fields:
+
+| Column | Meaning |
+| --- | --- |
+| `sample` | ENA BioSample accession; used as the VCF sample name |
+| `run` | ENA run accession used to fetch reads |
+| `organism` | Normalized scientific name |
+| `taxid` | Taxonomy label |
+| `layout` | Read layout; this workflow requires paired reads |
+| `read_length` | Bases per read, used to estimate the spot count |
+| `reference` | Normalized label for the shared 3A1 assembly |
+| `coverage` | Per-sample nominal input coverage target |
+
+This design records the sample, sequencing, and analysis settings needed by
+the workflow. The reference label `GCF_900157325_1_3A1` maps to the actual
+assembly `GCF_900157325.1_3A1` at `REF`; periods are omitted from the CSV value
+to follow the design's character rules. No treatment or control group is
+invented because the project metadata does not provide one. Recreate the
+design with `make -C week09 design`.
+
+## Run and reproduce
+
+Run from the repository root with the provided `bioinfo` pixi environment
+active. No tools are installed by the Makefile. Week05 and week07 handle
+reference/read preparation, BWA alignment, coverage checking, haploid
+`bcftools` variant calling, and per-sample reports.
+
+```bash
+# Run one design sample (ERR985463 by default)
+make -C week09 sample RUN=ERR985463
+
+# Process every design row concurrently (four samples at a time by default)
+make -C week09 batch JOBS=4
+make -C week09 merge
+make -C week09 stats
+
+# Equivalent complete workflow, including the cohort statistics report
+make -C week09
+```
+
+`batch` uses GNU `parallel` to launch a Make worker for each design row.
+`JOBS` limits concurrent samples (default `4`); `THREADS` controls threads per
+sample. `make -C week09 merge` runs `batch` first, so it can also be used as
+the single command to create the cohort VCF. Outputs are:
+
+- `week09/results/<run>.vcf.gz` and `.csi`: reheadered single-sample calls
+  named by their BioSample accession.
+- `week09/results/cohort.vcf.gz` and `.csi`: merged, indexed ten-sample VCF.
+- `week09/results/cohort.vcf.stats.txt`: `bcftools stats` report.
+
+The Makefile validates the exact columns, allowed value characters, unique
+rows and sample/run IDs, paired layout, reference label, and ten-row count.
+Text values must start with a letter; numeric read length and coverage values
+must be positive integers. To use other runs, update every required metadata
+field consistently and ensure the reads match the selected reference.
+`make design` restores the project's default design. The `COVERAGE` command-line
+variable can override all per-row coverage values; otherwise each row's
+`coverage` value is used. Week05 downloads only the estimated number of paired
+spots, not the complete SRA runs.
+
+Requirements beyond the tools already provided in `bioinfo` are GNU Make 4.3
+or newer (week05 uses grouped-target syntax), Bash, `awk`, and GNU `gzip`.
+IGV is optional and is needed only for the visualization target:
+
+```bash
+make -C week09 igv
+```
+
+This opens the reference, the ten week05 BAMs, and the merged VCF. The target
+requires the optional `igv` executable; it does not install it.
+
+## Results and IGV review
+
+The ten-sample VCF and statistics are generated by the commands above. Do not
+interpret the earlier three-sample week08 cohort statistics as results for
+these ten samples. The completed week09 run produced 77,652 records (75,453
+SNPs and 2,199 indels) across ten samples, with a transition/transversion
+ratio of 3.43. These are unfiltered candidate calls, not experimentally
+validated variants.
+
+- The existing week07 call for `ERR985463` contains 31 candidate records
+  (26 SNPs and 5 indels).
+- At `NZ_FUFC01000046.1:492`, the ten-sample VCF has an `A>G` alternate call
+  for `ERR985463`; other sample columns are missing at this site. Week08's
+  coding annotation predicts Ile146Met in a methyltransferase-family protein.
+  The week07 alignment review found 16 reads at the site (7 reference and 9
+  alternate), with alternate support on both read orientations. This is a
+  plausible candidate, not an experimentally confirmed variant.
+- At `NZ_FUFC01000046.1:538` and `NZ_FUFC01000046.1:955`, the ten-sample VCF
+  has `C>T` alternate calls in eight sample columns at each site; two columns
+  are missing at each position. A missing genotype is not evidence of a
+  reference genotype. Week08 annotated the 538 change as synonymous in a
+  methyltransferase-family gene and the 955 change as Ser105Leu in a second
+  methyltransferase; the latter CDS is partial, so that prediction needs
+  caution.
+
+The earlier week08 cohort remains useful context from the same project and
+reference:
+
+- In the week08 three-sample cohort, the union VCF contained 37,624 records
+  (36,658 SNPs and 966 indels). This is an unfiltered union across three
+  samples, not a count for the ten-sample week09 output.
+
+The week07 IGV screenshot shows the `ERR985463` BAM and VCF around position
+492. For the new cohort, run `make -C week09 igv`, navigate to these positions,
+and compare the reads and variant tracks across samples. Check read depth,
+mapping quality, strand support, and repeat context before treating any call
+as biologically meaningful.
+
+![IGV view of the ERR985463 candidate at NZ_FUFC01000046.1:492](../week07/igv-variant.png)

@@ -1,0 +1,95 @@
+week07/
+Generate a VCF file¶
+In the week05/ assignment you aligned reads to your genome and created a BAM file.
+You will be asked to call variants from that alignment and create a VCF file. You can start with the previous Makefile and insert additional steps to call variants.
+Call variants from the BAM file¶
+1.	Ensure that you get at least 10x coverage of the genome.
+2.	Write a Makefile that calls variants and creates a VCF file.
+3.	Run a statistics report on the VCF file.
+4.	Visualize the VCF file in IGV.
+5.	Write a README.md that a reviewer can follow.
+In the case that you get no variants, and all reads match perfectly find a different sample, perhaps a different strain, or a sample from an evolutionary close and similar organism.
+What to put in the README¶
+•	How many variants were called?
+•	What kinds of variants are present?
+•	Which calls look like true variants, and which look like errors?
+•	Are the calls supported by the alignments?
+Include the commands needed to run the Makefile and a screenshot of the VCF file in IGV.
+Submission requirements¶
+•	Create a new directory for each week of the course.
+•	Have a Makefile and README.md files in this directory.
+The README.md file should describe what you did and how to reproduce your results. The Makefile should automate the computational steps.
+Publish the information so that it is visible via GitHub. 
+Submit the URL to your directory on GitHub.
+ 
+week08/
+In the week07/ assignment you called variants from your alignment and created a VCF file.
+You will now need to generate a multisample VCF file based on the genome you selected. Use at least three samples, then annotate a few of the variants to try to tell what effect the change has on the protein.
+You may start with the previous Makefile and add the annotation steps.
+Annotate a few variants¶
+1.	Select a few variants that fall in a coding sequence. If the VCF has none, choose a different sample.
+2.	Predict the effect of each variant either by eye or with a software tool. 
+3.	Record the reference codon, the alternate codon, and the amino acid change. Use the genetic code for your organism.
+4.	Write a README.md that a reviewer can follow.
+What to put in the README¶
+•	Which variants did you annotate, and which gene does each one fall in?
+•	For each variant, what is the reference codon, the alternate codon, and the amino acid change?
+Include the commands needed to run the Makefile, a screenshot of one variant lined up with the translated coding sequence in IGV, and the software output for that variant.
+Submission requirements¶
+•	Create a new directory for each week of the course.
+•	Have a Makefile and README.md files in this directory.
+The README.md file should describe what you did and how to reproduce your results. The Makefile should automate the computational steps.
+Publish the information so that it is visible via GitHub. 
+Submit the URL to your directory on GitHub.
+ 
+week09/
+Build a workflow¶
+In the week08/ assignment you called variants for one sample.
+You are now asked to automate the analysis for the project your samples originated from to process multiple samples (say up to 10)
+Create a workflow¶
+Use the BioProject connected to the sample you've already analyzed. Keep the read count small enough that ten samples can finish on your computer, but the coverage should be realistically high to make sure you can detect variants.
+1.	Ensure that you can calls variants for a single sample.
+2.	Create a design.csv based on the BioProject. 
+3.	Add a batch target that reads design.csv and launches the workflow.
+4.	Merge all variant calls into a single VCF file.
+5.	Write a README.md that a reviewer can follow.
+What to put in the README¶
+•	Summarize the bioproject: how many samples, what the project was about etc.
+•	Describe how the run the workflow, ensure that it can be reproduced by a reviewer.
+•	Visualize the results in IGV or and summarize a few findings that seem relevant.
+Submission requirements¶
+•	Create a new directory for each week of the course.
+•	Have a README.md, a design.csv and a Makefile in this directory.
+The README.md file should describe what you did and how to reproduce your results. The design.csv file should be a valid design file for the workflow. The Makefile should automate the computational steps.
+Publish the information so that it is visible via GitHub. 
+Submit the URL to your directory on GitHub.
+ 
+week10/
+ChIP-seq workflow¶
+In the week09/ assignment you built a pipeline that calls variants for many samples from a design file.
+You are now asked to reuse that pipeline. You may keep the same genome or select a new one. But for sequencing data, select ChIP-seq or ATAC-seq, and replace the variant call with peak calling.
+Recall that in SRA you can filter the data to show you only certain library types.
+Call peaks¶
+Find a BioProject with ChIP-seq or ATAC-seq reads for the genome you have been using. The project should have at least two replicates in both groups. 
+1.	You may start from the Makefile you already have and replace the variant-calling step with peak calling.
+2.	Create a design.csv describing the samples and their groups.
+3.	Generate peak calls for each sample.
+4.	Load the coverage tracks and the peak files in IGV and compare the calls within each replicate group.
+5.	Write a README.md that a reviewer can follow.
+Implementation suggestions:
+Since peak calling requires both a background and a condition you might want to add a background target to the Makefile to process the background samples. Many solutions are possible here. 
+1.	make background could run the workflow for the background samples.
+2.	make peaks could call peaks for a condition relative to the background.
+It is not required to do it this way. It is just a suggestion.
+What to put in the README¶
+•	Summarize the project: the assay, the organism, how many samples, and what the control and the condition are.
+•	Describe how to run the workflow so a reviewer can reproduce it.
+•	How many peaks were called in each sample?
+•	How consistent are the peak calls within replicates? Show one region where the replicates agree and one region where they do not.
+Include screenshots of both regions from IGV.
+Submission requirements¶
+•	Create a new directory for each week of the course.
+•	Have a README.md, a design.csv and a Makefile in this directory.
+The README.md file should describe what you did and how to reproduce your results. The design.csv file should be a valid design file for the workflow. The Makefile should automate the computational steps.
+Publish the information so that it is visible via GitHub. 
+Submit the URL to your directory on GitHub.
