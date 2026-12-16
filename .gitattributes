@@ -21,3 +21,4 @@
 /week10/results/sra/SRR12651275/SRR12651275.sra filter=lfs diff=lfs merge=lfs -text
 /week10/results/sra/SRR12651276/SRR12651276.sra filter=lfs diff=lfs merge=lfs -text
 /week12/rnaseq/gtf/GRCh38.chr16.annotation.gtf filter=lfs diff=lfs merge=lfs -text
+/week11/gtf/GRCh38.chr16.annotation.gtf filter=lfs diff=lfs merge=lfs -text
