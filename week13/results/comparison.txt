@@ -1,0 +1,62 @@
+RNA-Seq differential-expression validation
+FDR cutoff: 0.05
+
+Confusion counts:
+ method evaluation_set TP FP   TN FN
+  edgeR    method-pass 62  6 2118 51
+ DESeq2    method-pass 68 14 2698 72
+
+Evaluation populations:
+ method pass_ground_truth method_classified method_excluded
+  edgeR              2852              2237             615
+ DESeq2              2852              2852               0
+Common pass-filtered genes classified by both methods: 2237
+
+Confusion counts on the common gene set:
+ method evaluation_set TP FP   TN FN
+  edgeR    common-pass 62  6 2118 51
+ DESeq2    common-pass 68 13 2111 45
+
+Performance scores on the common gene set:
+ method evaluation_set accuracy sensitivity specificity precision
+  edgeR    common-pass   0.9745      0.5487      0.9972    0.9118
+ DESeq2    common-pass   0.9741      0.6018      0.9939    0.8395
+ balanced_accuracy     f1    mcc
+            0.7729 0.6851 0.6963
+            0.7978 0.7010 0.6983
+
+Performance scores:
+ method evaluation_set accuracy sensitivity specificity precision
+  edgeR    method-pass   0.9745      0.5487      0.9972    0.9118
+ DESeq2    method-pass   0.9698      0.4857      0.9948    0.8293
+ balanced_accuracy     f1    mcc
+            0.7729 0.6851 0.6963
+            0.7403 0.6126 0.6213
+
+Selected FP and FN explanations:
+edgeR FP GENE-2246: ground truth=unchanged, FDR=0.0009453, A=0,0,1, B=56,28,29, meanA=0.3, meanB=37.7, SDA=0.6, SDB=15.9, log2FC=6.365; the method detected the observed separation (means 0.3 vs 37.7; SDs 0.6 vs 15.9) as statistically significant.
+edgeR FP GENE-7054: ground truth=unchanged, FDR=0.01108, A=560,506,371, B=1393,1150,1157, meanA=479.0, meanB=1233.3, SDA=97.3, SDB=138.3, log2FC=1.361; the method detected the observed separation (means 479.0 vs 1233.3; SDs 97.3 vs 138.3) as statistically significant.
+edgeR FP GENE-8723: ground truth=unchanged, FDR=0.02357, A=412,626,403, B=179,221,184, meanA=480.3, meanB=194.7, SDA=126.2, SDB=22.9, log2FC=-1.305; the method detected the observed separation (means 480.3 vs 194.7; SDs 126.2 vs 22.9) as statistically significant.
+edgeR FP GENE-1653: ground truth=unchanged, FDR=0.04618, A=27,40,26, B=116,181,70, meanA=31.0, meanB=122.3, SDA=7.8, SDB=55.8, log2FC=1.976; the method detected the observed separation (means 31.0 vs 122.3; SDs 7.8 vs 55.8) as statistically significant.
+edgeR FP GENE-4247: ground truth=unchanged, FDR=0.04618, A=1538,1219,1317, B=2374,2169,2197, meanA=1358.0, meanB=2246.7, SDA=163.4, SDB=111.2, log2FC=0.724; the method detected the observed separation (means 1358.0 vs 2246.7; SDs 163.4 vs 111.2) as statistically significant.
+edgeR FN GENE-5955: ground truth=changed, FDR=0.05059, A=256,271,209, B=509,385,587, meanA=245.3, meanB=493.7, SDA=32.3, SDB=101.9, log2FC=1.004; the observed separation (means 245.3 vs 493.7; SDs 32.3 vs 101.9) was insufficient or too uncertain for significance.
+edgeR FN GENE-6492: ground truth=changed, FDR=0.05362, A=29,29,30, B=51,50,55, meanA=29.3, meanB=52.0, SDA=0.6, SDB=2.6, log2FC=0.821; the observed separation (means 29.3 vs 52.0; SDs 0.6 vs 2.6) was insufficient or too uncertain for significance.
+edgeR FN GENE-3018: ground truth=changed, FDR=0.05872, A=57,44,41, B=7,15,20, meanA=47.3, meanB=14.0, SDA=8.5, SDB=6.6, log2FC=-1.753; the observed separation (means 47.3 vs 14.0; SDs 8.5 vs 6.6) was insufficient or too uncertain for significance.
+edgeR FN GENE-5662: ground truth=changed, FDR=0.07147, A=34,31,75, B=185,112,184, meanA=46.7, meanB=160.3, SDA=24.6, SDB=41.9, log2FC=1.778; the observed separation (means 46.7 vs 160.3; SDs 24.6 vs 41.9) was insufficient or too uncertain for significance.
+edgeR FN GENE-5778: ground truth=changed, FDR=0.07147, A=1,7,4, B=23,18,17, meanA=4.0, meanB=19.3, SDA=3.0, SDB=3.2, log2FC=2.236; the observed separation (means 4.0 vs 19.3; SDs 3.0 vs 3.2) was insufficient or too uncertain for significance.
+DESeq2 FP GENE-7054: ground truth=unchanged, FDR=3.061e-07, A=560,506,371, B=1393,1150,1157, meanA=479.0, meanB=1233.3, SDA=97.3, SDB=138.3, log2FC=1.360; the method detected the observed separation (means 479.0 vs 1233.3; SDs 97.3 vs 138.3) as statistically significant.
+DESeq2 FP GENE-2246: ground truth=unchanged, FDR=8.723e-06, A=0,0,1, B=56,28,29, meanA=0.3, meanB=37.7, SDA=0.6, SDB=15.9, log2FC=6.711; the method detected the observed separation (means 0.3 vs 37.7; SDs 0.6 vs 15.9) as statistically significant.
+DESeq2 FP GENE-8723: ground truth=unchanged, FDR=3.457e-05, A=412,626,403, B=179,221,184, meanA=480.3, meanB=194.7, SDA=126.2, SDB=22.9, log2FC=-1.307; the method detected the observed separation (means 480.3 vs 194.7; SDs 126.2 vs 22.9) as statistically significant.
+DESeq2 FP GENE-4007: ground truth=unchanged, FDR=5.62e-05, A=0,0,0, B=48,23,4, meanA=0.0, meanB=25.0, SDA=0.0, SDB=22.1, log2FC=7.083; the method detected the observed separation (means 0.0 vs 25.0; SDs 0.0 vs 22.1) as statistically significant.
+DESeq2 FP GENE-1653: ground truth=unchanged, FDR=9.722e-05, A=27,40,26, B=116,181,70, meanA=31.0, meanB=122.3, SDA=7.8, SDB=55.8, log2FC=1.978; the method detected the observed separation (means 31.0 vs 122.3; SDs 7.8 vs 55.8) as statistically significant.
+DESeq2 FN GENE-2701: ground truth=changed, FDR=0.1003, A=0,1,0, B=6,7,7, meanA=0.3, meanB=6.7, SDA=0.6, SDB=0.6, log2FC=4.213; the observed separation (means 0.3 vs 6.7; SDs 0.6 vs 0.6) was insufficient or too uncertain for significance.
+DESeq2 FN GENE-7643: ground truth=changed, FDR=0.1114, A=569,493,512, B=808,668,981, meanA=524.7, meanB=819.0, SDA=39.6, SDB=156.8, log2FC=0.637; the observed separation (means 524.7 vs 819.0; SDs 39.6 vs 156.8) was insufficient or too uncertain for significance.
+DESeq2 FN GENE-603: ground truth=changed, FDR=0.1196, A=2,3,2, B=32,6,7, meanA=2.3, meanB=15.0, SDA=0.6, SDB=14.7, log2FC=2.680; the observed separation (means 2.3 vs 15.0; SDs 0.6 vs 14.7) was insufficient or too uncertain for significance.
+DESeq2 FN GENE-5040: ground truth=changed, FDR=0.1273, A=14,4,12, B=2,1,1, meanA=10.0, meanB=1.3, SDA=5.3, SDB=0.6, log2FC=-2.913; the observed separation (means 10.0 vs 1.3; SDs 5.3 vs 0.6) was insufficient or too uncertain for significance.
+DESeq2 FN GENE-5937: ground truth=changed, FDR=0.1483, A=77,73,128, B=6,41,45, meanA=92.7, meanB=30.7, SDA=30.7, SDB=21.5, log2FC=-1.600; the observed separation (means 92.7 vs 30.7; SDs 30.7 vs 21.5) was insufficient or too uncertain for significance.
+
+Interpretation:
+Accuracy and balanced accuracy summarize overall correctness, while sensitivity measures changed-gene recovery and specificity measures unchanged-gene control.
+F1 emphasizes changed-gene precision and recall. MCC provides one balanced measure across all four confusion categories.
+For this simulation, a higher score generally indicates better recovery of the known changed/unchanged status.
+Because edgeR and DESeq2 use different dispersion and p-value models, differences in FP and FN genes are informative about method behavior rather than evidence that the ground truth is wrong.

@@ -1,0 +1,13 @@
+{
+  "salmon_version": "2.13.0",
+  "index": "fasta/idx/GRCh38.chr16.transcripts",
+  "libType": "A",
+  "output": "counts/Ctrl_N080611",
+  "mates1": [],
+  "mates2": [],
+  "unmatedReads": [
+    "fastq/Ctrl_N080611_1.fq"
+  ],
+  "threads": 0,
+  "sketch": false
+}

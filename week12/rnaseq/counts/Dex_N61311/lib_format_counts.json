@@ -1,0 +1,25 @@
+{
+  "read_files": [
+    "fastq/Dex_N61311_1.fq"
+  ],
+  "expected_format": "U",
+  "compatible_fragment_ratio": 1.0,
+  "num_compatible_fragments": 139324,
+  "num_incompatible_fragments": 0,
+  "num_assigned_fragments": 139324,
+  "num_frags_with_concordant_consistent_mappings": 146821,
+  "num_frags_with_inconsistent_or_orphan_mappings": 0,
+  "strand_mapping_bias": 0.4962505363674134,
+  "IU": 0,
+  "ISF": 0,
+  "ISR": 0,
+  "OU": 0,
+  "OSF": 0,
+  "OSR": 0,
+  "MU": 0,
+  "MSF": 0,
+  "MSR": 0,
+  "U": 0,
+  "SF": 72860,
+  "SR": 73961
+}

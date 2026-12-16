@@ -1,0 +1,3 @@
+method,evaluation_set,TP,FP,TN,FN
+edgeR,method-pass,62,6,2118,51
+DESeq2,method-pass,68,14,2698,72
