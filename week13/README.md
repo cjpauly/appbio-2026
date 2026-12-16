@@ -46,7 +46,9 @@ Some general rules for writing code:
 3. Write parameters in capital letters so it is obvious what the user ought to change.
 4. Add a comment to each parameter that explains what it is for, and to each function that describes what it does.
 5. After each step print messages to inform the user what is happening. Write these logging messages like so (including the hash prefix `#`):
-# Loading gene counts from: results/gene_counts.csv
+  ```text
+  # Loading gene counts from: results/gene_counts.csv
+  ```
 6. Plots should be generated in PDF format by default.
 
 ## Output
