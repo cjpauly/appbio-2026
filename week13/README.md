@@ -75,11 +75,10 @@ MCC is the strongest overall single-number comparison because it considers all f
 
 1. How many TP, FP, TN, and FN did you get?
 
- method evaluation_set TP FP   TN FN
-
-  edgeR    method-pass 62  6 2118 51
-
- DESeq2    method-pass 68 14 2698 72
+| method | TP | FP | TN   | FN |
+| ------ | -- | -- | ---- | -- |
+| edgeR  | 62 | 6  | 2118 | 51 |
+| DESeq2 | 68 | 14 | 2698 | 72 |
 
 2. Do edgeR and DESeq2 produce the same results?
 
